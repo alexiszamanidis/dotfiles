@@ -167,13 +167,15 @@ assign [class="Cursor"] $ws2
 for_window [class="Cursor"] workspace $ws2
 assign [class="kitty"] $ws3
 for_window [class="kitty"] workspace $ws3
+# Slack reports class "slack" after recent upgrades; "Slack" covers older builds
+assign [class="slack"] $ws5
+for_window [class="slack"] workspace $ws5
 assign [class="Slack"] $ws5
 for_window [class="Slack"] workspace $ws5
-# probably instance won't remain the same per installation
-# excalidraw PWA. More specific than the chrome rule above, so it wins.
-for_window [class="Google-chrome" instance="crx_kmcnjdcipmgchfndpapkoecbidofdpbc"] move to workspace $ws6
 assign [class="Forticlientsslvpn"] $ws7
 for_window [class="Forticlientsslvpn"] workspace $ws7
+assign [class="FortiClient"] $ws7
+for_window [class="FortiClient"] workspace $ws7
 # move already switches to the workspace
 for_window [class="Spotify"] move to workspace $ws9
 assign [class="Brave-browser"] $ws10
@@ -279,15 +281,13 @@ exec --no-startup-id picom -b
 # background
 exec_always --no-startup-id ~/.fehbg
 # connect to input-leap (exec, not exec_always — avoid duplicate clients on reload)
-exec --no-startup-id input-leapc --disable-crypto --no-daemon 192.168.1.4:24800
-
-# VPN after NetworkManager is connected (exec, not exec_always — skip on i3 reload)
-# exec --no-startup-id ~/.local/scripts/connect-vpn
+exec --no-startup-id input-leapc --disable-crypto --no-daemon 192.168.1.2:24800
 
 # applications
 exec --no-startup-id google-chrome-stable
 # exec --no-startup-id code
 exec --no-startup-id kitty
 exec --no-startup-id slack
+exec --no-startup-id /opt/forticlient/gui/FortiClient
 # exec --no-startup-id spotify
 exec --no-startup-id brave-browser
