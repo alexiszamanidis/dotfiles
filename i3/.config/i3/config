@@ -165,6 +165,8 @@ assign [class="cursor"] $ws2
 for_window [class="cursor"] workspace $ws2
 assign [class="Cursor"] $ws2
 for_window [class="Cursor"] workspace $ws2
+assign [class="jetbrains-idea"] $ws2
+for_window [class="jetbrains-idea"] workspace $ws2
 assign [class="kitty"] $ws3
 for_window [class="kitty"] workspace $ws3
 # Slack reports class "slack" after recent upgrades; "Slack" covers older builds
@@ -276,8 +278,9 @@ bindsym XF86AudioPrev exec playerctl previous
 # exec_always "synclient TouchpadOff=1"
 # switch language(us, gr): ALT+SHIFT
 exec_always "setxkbmap -model pc104 -layout us,gr -variant ,, -option grp:alt_shift_toggle"
-# smooth switching
-exec --no-startup-id picom -b
+# compositor (kitty background_opacity). exec_always so an i3 restart brings
+# picom back. A second picom exits fatally, so start one only when none is running.
+exec_always --no-startup-id pgrep -x picom >/dev/null || picom --config ~/.config/picom/picom.conf -b
 # background
 exec_always --no-startup-id ~/.fehbg
 # connect to input-leap (exec, not exec_always — avoid duplicate clients on reload)
